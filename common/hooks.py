@@ -1,3 +1,4 @@
+"""Hook 机制：在请求/响应/用例生命周期中注入自定义逻辑。"""
 from dataclasses import dataclass
 from typing import Any, Dict, Optional
 
@@ -8,7 +9,7 @@ from common.signer import build_sign, ensure_nonce, ensure_timestamp
 from utils.param_resolver import resolve_data
 
 
-# Request context passed through hooks to allow mutation.
+# 请求上下文：在 hook 中可修改请求内容。
 @dataclass
 class RequestContext:
     method: str
@@ -22,7 +23,7 @@ class RequestContext:
     runtime: Any
 
 
-# Hook manager for request/response and case lifecycle.
+# Hook 管理器：统一注册与执行。
 class HookManager:
     def __init__(self):
         self.before_request = []
@@ -59,10 +60,8 @@ class HookManager:
             func(case, runtime, response)
 
 
-# Built-in hooks below
-
+# 内置 hook：动态参数渲染。
 def hook_resolve_dynamic(ctx: RequestContext):
-    # Replace ${} placeholders in params/json/headers.
     if ctx.runtime is None:
         return
 
@@ -78,8 +77,8 @@ def _merge_config(meta_block, config_block):
     return merged
 
 
+# 内置 hook：字段级加密。
 def hook_apply_encrypt(ctx: RequestContext):
-    # Encrypt specified fields using AES/RSA.
     if ctx.runtime is None:
         return
 
@@ -117,8 +116,8 @@ def hook_apply_encrypt(ctx: RequestContext):
         ctx.json = apply_fields(ctx.json)
 
 
+# 内置 hook：签名与防重放参数注入。
 def hook_apply_sign(ctx: RequestContext):
-    # Add timestamp/nonce and sign parameters.
     if ctx.runtime is None:
         return
 
@@ -161,8 +160,8 @@ def hook_apply_sign(ctx: RequestContext):
         ctx.json[nonce_key] = sign_params[nonce_key]
 
 
+# 内置 hook：从响应提取变量到上下文。
 def hook_extract_vars(ctx: RequestContext, response):
-    # Extract variables into runtime context using JSONPath.
     if ctx.runtime is None:
         return
 

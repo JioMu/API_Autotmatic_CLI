@@ -1,3 +1,4 @@
+"""日志模块：统一日志格式与滚动文件策略。"""
 import logging
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
@@ -7,6 +8,7 @@ def _log_dir():
     return Path(__file__).resolve().parents[1] / "logs"
 
 
+# 获取 logger（单例风格），避免重复添加 handler。
 def get_logger(name="api_test_framework"):
     logger = logging.getLogger(name)
     if logger.handlers:

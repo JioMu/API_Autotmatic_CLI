@@ -1,3 +1,4 @@
+"""用户接口层：封装查询类接口。"""
 class UserAPI:
     def __init__(self, http_client):
         self.http_client = http_client

@@ -1,10 +1,14 @@
+# 登录用例数据
 cases:
   - name: valid_login
+    # 从配置中读取账号密码
     username: ${config:auth.username}
     password: ${config:auth.password}
+    # 针对该用例开启签名
     sign:
       enabled: true
       add_to: header
+    # 针对该用例开启字段级加密
     encrypt:
       enabled: true
       fields:

@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 
+# 将项目根目录加入 sys.path，方便直接导入本地模块。
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -24,26 +25,30 @@ from service.auth_service import AuthService
 from service.user_service import UserService
 
 
+# 允许通过 --env 切换环境。
 def pytest_addoption(parser):
     parser.addoption(
         "--env",
         action="store",
         default=None,
-        help="Environment name: dev/test/prod",
+        help="环境名称: dev/test/prod",
     )
 
 
+# 读取配置并注入到测试会话。
 @pytest.fixture(scope="session")
 def config(request):
     env_name = request.config.getoption("--env")
     return load_config(env_name)
 
 
+# 运行期上下文：保存动态变量与最近响应。
 @pytest.fixture(scope="session")
 def runtime_context(config):
     return Context(config)
 
 
+# 注册 hook：动态参数、加密、签名、变量提取。
 @pytest.fixture(scope="session")
 def hook_manager():
     manager = HookManager()
@@ -54,11 +59,13 @@ def hook_manager():
     return manager
 
 
+# Token 管理器：用于自动刷新与请求注入。
 @pytest.fixture(scope="session")
 def token_manager():
     return TokenManager()
 
 
+# HTTP 客户端：所有接口请求入口。
 @pytest.fixture(scope="session")
 def http_client(config, token_manager, hook_manager, runtime_context):
     return HttpClient(
@@ -70,6 +77,7 @@ def http_client(config, token_manager, hook_manager, runtime_context):
     )
 
 
+# 认证服务：负责登录与 token 刷新。
 @pytest.fixture(scope="session")
 def auth_service(http_client, token_manager, config):
     auth_api = AuthAPI(http_client)
@@ -78,11 +86,13 @@ def auth_service(http_client, token_manager, config):
     return service
 
 
+# 会话启动时初始化 token，避免首次请求无 token。
 @pytest.fixture(scope="session", autouse=True)
 def _init_auth(auth_service):
     return None
 
 
+# 用户服务：提供用户查询能力。
 @pytest.fixture(scope="session")
 def user_service(http_client):
     user_api = UserAPI(http_client)

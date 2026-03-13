@@ -1,9 +1,9 @@
+"""认证服务层：负责业务逻辑与 token 生命周期。"""
 import time
 import uuid
 from common.logger import get_logger
 
 
-# Auth service handles login and token lifecycle.
 class AuthService:
     def __init__(self, auth_api, token_manager, config):
         self.auth_api = auth_api
@@ -27,7 +27,7 @@ class AuthService:
         if runtime_context is not None:
             runtime_context.set("token", token)
 
-        self.logger.info("Login successful, token issued")
+        self.logger.info("登录成功，已下发 token")
 
         return {
             "token": token,

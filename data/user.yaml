@@ -1,8 +1,11 @@
+# 用户查询用例数据
 cases:
   - name: query_user_001
     user_id: 1
   - name: query_user_dynamic
+    # 动态生成用户 ID
     user_id: ${randint(10,99)}
+    # 将签名放到 query 参数中
     sign:
       enabled: true
       add_to: query

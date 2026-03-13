@@ -1,4 +1,4 @@
-# Runtime context for sharing variables across cases.
+"""运行期上下文：跨用例共享变量、保存最近响应。"""
 class Context:
     def __init__(self, config):
         self.config = config

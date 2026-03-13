@@ -1,7 +1,9 @@
+# 项目基础信息
 project:
   name: api_test_framework
   env: dev
 
+# 安全相关配置（签名/加密），可在用例中覆盖
 security:
   sign:
     enabled: false
@@ -19,6 +21,7 @@ security:
     fields:
       - password
 
+# 多环境配置
 environments:
   dev:
     base_url: https://httpbin.org

@@ -1,10 +1,11 @@
+"""HTTP 客户端：统一请求封装、日志与 hook 调用。"""
 import requests
 from common.logger import get_logger
 from common.exceptions import APIError
 from common.hooks import RequestContext
 
 
-# HTTP client with hook integration and auto-auth.
+# 封装 Requests，支持 token、超时、hook、统一异常。
 class HttpClient:
     def __init__(self, base_url, timeout=10, token_manager=None, hook_manager=None, runtime=None):
         self.base_url = base_url.rstrip("/")

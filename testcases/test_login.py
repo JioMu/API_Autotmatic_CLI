@@ -5,14 +5,14 @@ from utils.param_resolver import resolve_case
 from common.assertions import assert_status, assert_jsonpath, assert_not_null
 
 
-@allure.feature("Auth")
-@allure.story("Login")
+@allure.feature("认证")
+@allure.story("登录")
 @pytest.mark.parametrize("case", load_test_data("data/login.yaml"))
 def test_login(case, auth_service, runtime_context, hook_manager):
     case = resolve_case(case, runtime_context)
     hook_manager.run_before_case(case, runtime_context)
 
-    with allure.step(f"Login case: {case['name']}"):
+    with allure.step(f"登录用例: {case['name']}"):
         result = auth_service.login(
             case["username"],
             case["password"],

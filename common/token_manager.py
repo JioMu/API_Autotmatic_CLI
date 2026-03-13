@@ -1,3 +1,4 @@
+"""Token 管理器：缓存 token 并在过期时自动刷新。"""
 import time
 from common.exceptions import AuthError
 
@@ -25,10 +26,10 @@ class TokenManager:
 
     def refresh(self):
         if not self._refresh_callable:
-            raise AuthError("Token expired and no refresh callable is configured")
+            raise AuthError("Token 已过期且未配置刷新方法")
         token_info = self._refresh_callable()
         token = token_info.get("token")
         expires_in = token_info.get("expires_in", 300)
         if not token:
-            raise AuthError("Refresh did not return a token")
+            raise AuthError("刷新未返回 token")
         self.set_token(token, expires_in)

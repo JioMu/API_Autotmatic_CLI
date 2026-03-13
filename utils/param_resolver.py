@@ -1,3 +1,4 @@
+"""动态参数解析器：解析 ${} 占位符并替换为运行时值。"""
 import os
 import re
 import time
@@ -5,7 +6,7 @@ import uuid
 import random
 from copy import deepcopy
 
-# Pattern for ${placeholder}.
+# 匹配 ${placeholder}
 pattern = re.compile(r"\$\{([^}]+)\}")
 
 
@@ -48,6 +49,6 @@ def resolve_data(data, ctx):
     return resolve_value(data, ctx)
 
 
-# Resolve a full test case and keep the original intact.
+# 解析完整用例并保持原对象不被修改。
 def resolve_case(case, ctx):
     return resolve_data(deepcopy(case), ctx)
