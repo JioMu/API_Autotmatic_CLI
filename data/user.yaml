@@ -1,0 +1,8 @@
+cases:
+  - name: query_user_001
+    user_id: 1
+  - name: query_user_dynamic
+    user_id: ${randint(10,99)}
+    sign:
+      enabled: true
+      add_to: query

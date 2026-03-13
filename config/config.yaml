@@ -1,0 +1,43 @@
+project:
+  name: api_test_framework
+  env: dev
+
+security:
+  sign:
+    enabled: false
+    algorithm: HMAC-SHA256
+    secret: demo-sign-secret
+    add_to: header
+    key: X-Sign
+    timestamp_key: X-Timestamp
+    nonce_key: X-Nonce
+  crypto:
+    enabled: false
+    algorithm: AES
+    key: 0123456789abcdef
+    iv: 0123456789abcdef
+    fields:
+      - password
+
+environments:
+  dev:
+    base_url: https://httpbin.org
+    timeout: 10
+    auth:
+      username: demo
+      password: secret
+      token_expire_seconds: 300
+  test:
+    base_url: https://httpbin.org
+    timeout: 10
+    auth:
+      username: demo
+      password: secret
+      token_expire_seconds: 300
+  prod:
+    base_url: https://httpbin.org
+    timeout: 10
+    auth:
+      username: demo
+      password: secret
+      token_expire_seconds: 300

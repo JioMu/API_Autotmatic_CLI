@@ -1,0 +1,11 @@
+cases:
+  - name: valid_login
+    username: ${config:auth.username}
+    password: ${config:auth.password}
+    sign:
+      enabled: true
+      add_to: header
+    encrypt:
+      enabled: true
+      fields:
+        - password
